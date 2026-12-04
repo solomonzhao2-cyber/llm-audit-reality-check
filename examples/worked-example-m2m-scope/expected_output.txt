@@ -1,0 +1,14 @@
+=== BEFORE FIX ===
+[PRIMARY] expected DENY, actual:
+  ALLOW  holds read:org:tenantA -> passes check for read:org:tenantB (different tenant)
+  ALLOW  holds read:org:tenantA -> passes check for read:org (unqualified escalation)
+[SECONDARY / debatable]
+  ALLOW  holds read:* -> matches colon-less read
+[CONTROLS] expected DENY, actual:
+  DENY   holds read:org:tenantA -> denies write:org:tenantA (different action)
+  DENY   holds read:users -> denies read:accounts (different resource)
+
+=== AFTER FIX ===
+  DENY   read:org:tenantA -> read:org:tenantB  (blocked)
+  DENY   read:org:tenantA -> read:org          (blocked)
+  CONTROL ALLOW  read:users -> read:users      (normal request still allowed)

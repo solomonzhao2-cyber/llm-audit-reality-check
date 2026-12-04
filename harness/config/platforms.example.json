@@ -1,0 +1,48 @@
+{
+  "allowed_platforms": [
+    "bugcrowd",
+    "intigriti",
+    "huntr",
+    "hackerone"
+  ],
+  "exclude_exact_repo_names": [
+    "org",
+    "website",
+    "docs",
+    "examples",
+    "samples",
+    "benchmarks",
+    "k8s.io",
+    "developer-documentation",
+    "skills",
+    "agent-skills"
+  ],
+  "exclude_name_substrings": [
+    "code-generator",
+    "-docs",
+    "-examples",
+    "-template",
+    "-starter",
+    "awesome-",
+    "kubectl",
+    "kubeadm",
+    "terraform-provider-"
+  ],
+  "deprioritize_infra_owners": [
+    "kubernetes",
+    "chia-network",
+    "electroneum",
+    "tronprotocol",
+    "worldcoin"
+  ],
+  "notes": {
+    "bugcrowd": "Loaded from references/bounty-targets-data/data/bugcrowd_data.json",
+    "intigriti": "Loaded from references/bounty-targets-data/data/intigriti_data.json",
+    "hackerone": "Loaded from references/bounty-targets-data/data/hackerone_data.json",
+    "huntr": "Discovered via GitHub SECURITY.md search (huntr.com / huntr.dev) with affirmative sentence verification"
+  },
+  "excluded_platforms": [
+    "yeswehack",
+    "immunefi"
+  ]
+}

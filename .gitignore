@@ -1,0 +1,24 @@
+# Runtime state & cloned repositories (never commit)
+targets/
+runs/
+reports/
+references/
+greybox_out/
+
+# Local runtime state files
+harness/.pipeline.lock
+harness/CANDIDATES.json
+harness/history.json
+harness/history.json.corrupt
+harness/module_ledger.json
+harness/module_ledger.json.corrupt
+harness/config/platforms.json
+harness/config/program_policies.json
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.Rhistory
+.env

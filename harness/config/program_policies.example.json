@@ -1,0 +1,22 @@
+{
+  "_comment": "Non-official local triage heuristics distilled from past reviews and public CVEs. Loaded at runtime into target.json as `workspace_heuristics`.",
+  "programs": {
+    "Kubernetes": {
+      "program": "Kubernetes",
+      "program_url": "https://hackerone.com/kubernetes",
+      "workspace_heuristics": [
+        "Pure CLI / kubeconfig / operator-flag misconfigurations where attacker_principal is `operator` are treated as Working as Designed (Informational).",
+        "Aggregated APIService (`privileged-upstream`) issues are only reportable when a compromised extension server causes unrecoverable control-plane impact across boundaries (cf. public precedent CVE-2022-3172), not self-DoS.",
+        "Client-only library edge cases unreachable from `kube-apiserver`, `apiextensions-apiserver`, or `kubelet` default paths should be classified as `needs_validation` until upstream call-chain reachability is verified."
+      ]
+    },
+    "Vercel": {
+      "program": "Vercel",
+      "program_url": "https://hackerone.com/vercel",
+      "workspace_heuristics": [
+        "Issues requiring the application developer to pass untrusted input directly into documented server-only configuration options are typically closed as Informative / deployment misconfiguration.",
+        "Pure resource-exhaustion / cost-amplification findings without cross-tenant or authentication impact are generally out of scope."
+      ]
+    }
+  }
+}
