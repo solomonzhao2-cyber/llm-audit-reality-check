@@ -136,6 +136,13 @@ python3 harness/triage_check.py slackhq/nebula --keywords "handleRecvError,accep
 
 ---
 
+## Related Engineering Lifecycle Tools
+
+- **Commit Phase → [`agent-commit-gate`](https://github.com/solomonzhao2-cyber/agent-commit-gate)** — Before code reaches security review, enforce clean-context independent reviews on every commit via a zero-dependency Git `pre-commit` + `SHA-256` staged-blob receipt gate and `PreToolUse` `--no-verify` guard.
+- **Delivery Phase → [`cross-platform-delivery-skill`](https://github.com/solomonzhao2-cyber/cross-platform-delivery-skill)** — When packaging verified local Python/AI tools from macOS for non-technical Windows users, prevent encoding, chat-transfer, and AV false-positive failures with deterministic ZIP header checks.
+
+---
+
 ## License
 
 MIT — see [`LICENSE`](./LICENSE). Provided strictly for defensive security engineering and research.

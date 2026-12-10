@@ -34,3 +34,10 @@
 python3 tests/test_harness.py
 python3 harness/verify_finding.py --run-harness-only examples/worked-example-m2m-scope/scope_check_test.mjs
 ```
+
+---
+
+## 研发全链路配套工具（Related Tools）
+
+- **日常提交阶段 → [`agent-commit-gate`](https://github.com/solomonzhao2-cyber/agent-commit-gate)**：在进入专项安全审计前，用 Git `pre-commit` + 暂存区 `SHA-256` 独立审查回执守住每次提交，物理拦截主 Agent 长上下文偷懒跳步或审后暗改。
+- **打包交付阶段 → [`cross-platform-delivery-skill`](https://github.com/solomonzhao2-cyber/cross-platform-delivery-skill)**：工具通过验证、准备从 Mac 打包交付给非技术 Windows 用户时，通过三道关卡与 ZIP 字节头校验解决乱码、微信拦截与杀软误杀。
